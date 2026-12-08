@@ -88,8 +88,8 @@ async function copyToClipboard(text) {
 
 
 $("copy_btn").addEventListener("click", () => {
-    const textToCopy = $("output").value;
-    const isCopyDone = copyToClipboard(textToCopy)
+    const textToCopy = $("output").outerHTML;
+    const isCopyDone = copyToClipboard(textToCopy.replaceAll("<br>", "\n").replace('<output id="output">',"").replace('</output>',""))
     tipsTitle.textContent = (isCopyDone ? "成功" : "Oops");
     tipsContect.textContent  = isCopyDone ? "請假內容已成功複製！去 WeChat 貼上吧！" : "在複製請假內容時遇到了問題！請再試一次或者直接選取內容複製...";
     modal.classList.add('show');
